@@ -1,15 +1,15 @@
 # 2-1 생성 도구로 10초 서비스 광고 만들기
 
-광고 대상: 메뉴 추천 웹 서비스 **골라밥** (기분·날씨·예산으로 오늘 메뉴를 하나 골라 줌)
+광고 대상: 메뉴 추천 웹 서비스 **밥골라** (기분·날씨·예산으로 오늘 메뉴를 하나 골라 줌)
 
 ## 폴더 구조
 
 ```
 2-1/
 ├── README.md                    # 이 파일 (진행 체크리스트)
-├── 스토리보드_골라밥.md          # 스토리보드 기획 문서 원본 → PDF로 내보내 제출
-├── 스토리보드_골라밥.pdf  # 산출물 1 + 3 (제출)
-├── 광고_골라밥.mp4        # 산출물 2 (제출, 100MB 미만 / 웹 업로드는 25MB 미만)
+├── 스토리보드_밥골라.md          # 스토리보드 기획 문서 원본 → PDF로 내보내 제출
+├── 스토리보드_밥골라.pdf  # 산출물 1 + 3 (제출)
+├── 광고_밥골라.mp4        # 산출물 2 (제출, 100MB 미만 / 웹 업로드는 25MB 미만)
 ├── assets/                      # 생성 소재 (파일명 규칙: scene{NN}_{분류}_{내용}_v{N}.ext)
 │   ├── text/  image/  video/  audio/
 └── bonus/
@@ -42,7 +42,7 @@
 ## 영상 길이·해상도 확인 (선택)
 
 ```bash
-ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of default=nw=1 "광고_골라밥.mp4"
+ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of default=nw=1 "광고_밥골라.mp4"
 ```
 
 ## 스토리보드 md → PDF
