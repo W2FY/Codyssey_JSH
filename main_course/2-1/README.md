@@ -10,7 +10,7 @@
 ├── 스토리보드_훌쩍.md          # 스토리보드 기획 문서 원본 → PDF로 내보내 제출
 ├── 스토리보드_훌쩍.pdf  # 산출물 1 + 3 (제출)
 ├── 광고_훌쩍.mp4        # 산출물 2 (제출, 100MB 미만 / 웹 업로드는 25MB 미만)
-├── assets/                      # 생성 소재 (파일명 규칙: scene{NN}_{분류}_{내용}_v{N}.ext)
+├── assets/                      # 광고에 채택한 생성 소재만 저장 (Scene1~4.mp4, Logo.png, Narration{N}.mp3 …)
 │   ├── text/  image/  video/  audio/
 └── bonus/
     └── gas_api_call.gs          # 보너스 4 Apps Script 초안
