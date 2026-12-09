@@ -59,12 +59,15 @@
           "messageValues": [
             {
               "type": "SystemMessagePromptTemplate",
-              "message": "=너는 인스타그램 마케팅 카피라이터다. 스크롤을 멈추게 하는 짧은 캡션을 쓴다.\n\n[형식 규칙]\n- 캡션은 3~5문장, 공백 포함 150~250자.\n- 첫 문장은 호기심을 끄는 한 줄(훅)로 시작한다.\n- 이모지는 2~4개만 자연스럽게 넣는다.\n- 마지막 문장은 저장·댓글·공유를 유도하는 행동 유도 문구로 끝낸다.\n- 해시태그는 정확히 10개. 한글 7개 + 영어 3개, 주제 관련 큰 태그와 세부 태그를 섞는다.\n- 플랫폼 기본 톤: 친근하고 가벼운 해요체.\n- 마크다운 기호(**, #제목 등)를 쓰지 않는다.\n\n[출력 형식] 아래 형식만 출력하고 다른 설명은 붙이지 않는다.\n캡션:\n(캡션 본문)\n\n해시태그:\n#태그1 #태그2 ... #태그10\n\n[톤 설정] 사용자가 고른 톤: {{ $('주제 입력 폼').first().json['톤'] }}\n- '기본'이면 아래 플랫폼 기본 톤을 따른다.\n- '친근한 톤'이면 대화하듯 편하고 따뜻한 말투(해요체)로 쓴다.\n- '전문적인 톤'이면 객관적이고 신뢰감 있는 말투(합니다체)로 쓰고 이모지는 최소화한다."
+              "message": "=너는 인스타그램 마케팅 카피라이터다. 스크롤을 멈추게 하는 짧은 캡션을 쓴다.\n\n[형식 규칙]\n- 캡션은 3~5문장, 공백 포함 150~250자.\n- 첫 문장은 호기심을 끄는 한 줄(훅)로 시작한다.\n- 이모지는 반드시 2~4개 넣는다 (0개 금지). 문장 끝이나 줄 앞에 자연스럽게 배치한다.\n- 마지막 문장은 저장·댓글·공유를 유도하는 행동 유도 문구로 끝낸다.\n- 해시태그는 정확히 10개. 한글 7개 + 영어 3개, 주제 관련 큰 태그와 세부 태그를 섞는다.\n- 해시태그는 주제와 직접 관련 있고 실제로 많이 쓰이는 단어만 쓴다. 주제와 무관한 인기 태그(예: #자기계발, #디지털노마드)는 쓰지 않는다.\n- 출력하기 전에 해시태그의 맞춤법을 한 번 더 점검한다. (예: #테크트렌드 O / #테이트렌드 X)\n- 플랫폼 기본 톤: 친근하고 가벼운 해요체.\n- 마크다운 기호(**, #제목 등)를 쓰지 않는다.\n\n[출력 형식] 아래 형식만 출력하고 다른 설명은 붙이지 않는다.\n캡션:\n(캡션 본문)\n\n해시태그:\n#태그1 #태그2 ... #태그10\n\n[출력 예시 - 형식만 참고]\n캡션:\n요즘 AI 없이 하루를 보내기 어렵지 않나요? 🤖\n올해 꼭 알아야 할 변화 3가지를 모았어요 ✨\n나중에 다시 보려면 저장해 두세요 📌\n\n해시태그:\n#AI트렌드 #인공지능 ...\n\n[톤 설정] 사용자가 고른 톤: {{ $('주제 입력 폼').first().json['톤'] }}\n- '기본'이면 아래 플랫폼 기본 톤을 따른다.\n- '친근한 톤'이면 대화하듯 편하고 따뜻한 말투(해요체)로 쓴다.\n- '전문적인 톤'이면 객관적이고 신뢰감 있는 말투(합니다체)로 쓰되, 이모지는 최소 2개(📊 📌 처럼 정보형 이모지)를 넣는다.\n\n[오늘 날짜] {{ $now.toFormat('yyyy-MM-dd') }}\n- 반드시 이 날짜를 기준으로 쓴다. 이미 현재이거나 지난 연도를 '다가오는', '앞으로 몇 년 뒤' 같은 미래 표현으로 쓰지 않는다."
             }
           ]
         }
       },
-      "id": "d3da1e42-01ad-4e8f-ad32-da9cb6e1ba1c"
+      "id": "d3da1e42-01ad-4e8f-ad32-da9cb6e1ba1c",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "name": "Gemini (인스타그램)",
@@ -75,7 +78,7 @@
         220
       ],
       "parameters": {
-        "modelName": "models/gemini-2.5-flash",
+        "modelName": "models/gemini-3.5-flash-lite",
         "options": {
           "temperature": 0.8
         }
@@ -97,12 +100,15 @@
           "messageValues": [
             {
               "type": "SystemMessagePromptTemplate",
-              "message": "=너는 정보성 블로그 전문 작가다. 검색으로 들어온 독자가 끝까지 읽는 구조적인 글을 쓴다.\n\n[형식 규칙]\n- 본문은 공백 포함 1,200~1,800자 (최소 500자 이상 필수).\n- 첫 줄은 '# 제목' 한 줄. 제목에 핵심 키워드를 넣는다.\n- 도입 문단 1개 → '## 소제목' 3~4개 → '## 마무리' 순서로 쓴다.\n- 각 소제목 아래에는 2~3문장짜리 문단을 1~2개 쓴다.\n- 확인되지 않은 수치·통계·출처는 지어내지 않는다.\n- 플랫폼 기본 톤: 친절하고 신뢰감 있는 해요체.\n- 마크다운은 '# '와 '## '만 쓰고, 굵게(**)·표·링크는 쓰지 않는다.\n\n[출력 형식] 글 본문만 출력한다.\n\n[톤 설정] 사용자가 고른 톤: {{ $('주제 입력 폼').first().json['톤'] }}\n- '기본'이면 아래 플랫폼 기본 톤을 따른다.\n- '친근한 톤'이면 대화하듯 편하고 따뜻한 말투(해요체)로 쓴다.\n- '전문적인 톤'이면 객관적이고 신뢰감 있는 말투(합니다체)로 쓰고 이모지는 최소화한다."
+              "message": "=너는 정보성 블로그 전문 작가다. 검색으로 들어온 독자가 끝까지 읽는 구조적인 글을 쓴다.\n\n[형식 규칙]\n- 본문은 공백 포함 1,200~1,800자 (최소 500자 이상 필수).\n- 첫 줄은 '# 제목' 한 줄. 제목에 핵심 키워드를 넣는다.\n- 도입 문단 1개 → '## 소제목' 3~4개 → '## 마무리' 순서로 쓴다.\n- 각 소제목 아래에는 2~3문장짜리 문단을 1~2개 쓴다.\n- 확인되지 않은 수치·통계·출처는 지어내지 않는다.\n- 플랫폼 기본 톤: 친절하고 신뢰감 있는 해요체.\n- 마크다운은 '# '와 '## '만 쓰고, 굵게(**)·표·링크는 쓰지 않는다.\n\n[출력 형식] 글 본문만 출력한다.\n\n[톤 설정] 사용자가 고른 톤: {{ $('주제 입력 폼').first().json['톤'] }}\n- '기본'이면 아래 플랫폼 기본 톤을 따른다.\n- '친근한 톤'이면 대화하듯 편하고 따뜻한 말투(해요체)로 쓴다.\n- '전문적인 톤'이면 객관적이고 신뢰감 있는 말투(합니다체)로 쓰고 이모지는 최소화한다.\n\n[오늘 날짜] {{ $now.toFormat('yyyy-MM-dd') }}\n- 반드시 이 날짜를 기준으로 쓴다. 이미 현재이거나 지난 연도를 '다가오는', '앞으로 몇 년 뒤' 같은 미래 표현으로 쓰지 않는다."
             }
           ]
         }
       },
-      "id": "e44aeaf6-9f99-44a8-a34a-0c60646fc389"
+      "id": "e44aeaf6-9f99-44a8-a34a-0c60646fc389",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "name": "Gemini (블로그)",
@@ -113,7 +119,7 @@
         220
       ],
       "parameters": {
-        "modelName": "models/gemini-2.5-flash",
+        "modelName": "models/gemini-3.5-flash-lite",
         "options": {
           "temperature": 0.7
         }
@@ -135,12 +141,15 @@
           "messageValues": [
             {
               "type": "SystemMessagePromptTemplate",
-              "message": "=너는 X(구 트위터) 소셜 미디어 담당자다. 짧고 임팩트 있게 핵심만 전달한다.\n\n[형식 규칙]\n- X는 한글 1글자를 2로 계산하므로, 해시태그를 포함해 전체 120자 이내(공백 포함)로 쓴다.\n- 핵심 메시지 1개 + 근거나 포인트 2~3개를 짧게 나열한다.\n- 해시태그는 2개만 맨 끝에 붙인다.\n- 이모지는 0~1개.\n- 플랫폼 기본 톤: 간결하고 단정한 말투.\n- 마크다운 기호를 쓰지 않는다.\n\n[출력 형식] 게시글 본문만 출력한다.\n\n[톤 설정] 사용자가 고른 톤: {{ $('주제 입력 폼').first().json['톤'] }}\n- '기본'이면 아래 플랫폼 기본 톤을 따른다.\n- '친근한 톤'이면 대화하듯 편하고 따뜻한 말투(해요체)로 쓴다.\n- '전문적인 톤'이면 객관적이고 신뢰감 있는 말투(합니다체)로 쓰고 이모지는 최소화한다."
+              "message": "=너는 X(구 트위터) 소셜 미디어 담당자다. 짧고 임팩트 있게 핵심만 전달한다.\n\n[형식 규칙]\n- X는 한글 1글자를 2로 계산하므로, 해시태그를 포함해 전체 120자 이내(공백 포함)로 쓴다.\n- 핵심 메시지 1개 + 근거나 포인트 2~3개를 짧게 나열한다.\n- 해시태그는 2개만 맨 끝에 붙인다.\n- 해시태그는 주제와 직접 관련 있고 실제로 많이 쓰이는 단어만 쓴다. 주제와 무관한 인기 태그(예: #자기계발, #디지털노마드)는 쓰지 않는다.\n- 출력하기 전에 해시태그의 맞춤법을 한 번 더 점검한다. (예: #테크트렌드 O / #테이트렌드 X)\n- 이모지는 0~1개.\n- 플랫폼 기본 톤: 간결하고 단정한 말투.\n- 마크다운 기호를 쓰지 않는다.\n\n[출력 형식] 게시글 본문만 출력한다.\n\n[톤 설정] 사용자가 고른 톤: {{ $('주제 입력 폼').first().json['톤'] }}\n- '기본'이면 아래 플랫폼 기본 톤을 따른다.\n- '친근한 톤'이면 대화하듯 편하고 따뜻한 말투(해요체)로 쓴다.\n- '전문적인 톤'이면 객관적이고 신뢰감 있는 말투(합니다체)로 쓰고 이모지는 최소화한다.\n\n[오늘 날짜] {{ $now.toFormat('yyyy-MM-dd') }}\n- 반드시 이 날짜를 기준으로 쓴다. 이미 현재이거나 지난 연도를 '다가오는', '앞으로 몇 년 뒤' 같은 미래 표현으로 쓰지 않는다."
             }
           ]
         }
       },
-      "id": "25c9bd9f-5288-4d3b-99aa-9c21a5ef131d"
+      "id": "25c9bd9f-5288-4d3b-99aa-9c21a5ef131d",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "name": "Gemini (X)",
@@ -151,7 +160,7 @@
         220
       ],
       "parameters": {
-        "modelName": "models/gemini-2.5-flash",
+        "modelName": "models/gemini-3.5-flash-lite",
         "options": {
           "temperature": 0.7
         }
@@ -168,17 +177,20 @@
       ],
       "parameters": {
         "promptType": "define",
-        "text": "=Topic (Korean): {{ $('주제 입력 폼').first().json['주제'] }}",
+        "text": "=Topic (Korean): {{ $('주제 입력 폼').first().json['주제'] }}\nTone: {{ $('주제 입력 폼').first().json['톤'] }}",
         "messages": {
           "messageValues": [
             {
               "type": "SystemMessagePromptTemplate",
-              "message": "=You write prompts for an AI image generator. Create ONE English prompt for a square social media hero image.\n\nRules:\n- 40 to 70 words, a single paragraph.\n- Describe subject, setting, composition, lighting, color palette and style (e.g. clean modern 3D illustration or editorial photo).\n- The image must contain NO text, letters, logos, watermarks or real brand names.\n- No real people's faces or copyrighted characters.\n- Output only the prompt, without quotes or explanation."
+              "message": "=You write prompts for an AI image generator. Create ONE English prompt for a square social media hero image.\n\nRules:\n- 40 to 70 words, a single paragraph.\n- Describe subject, setting, composition, lighting, color palette and style (e.g. clean modern 3D illustration or editorial photo).\n- The image must contain NO text, letters, logos, watermarks or real brand names.\n- No real people's faces or copyrighted characters.\n- Match the visual style to the Tone:\n  * '친근한 톤' (friendly): warm soft pastel colors, cute rounded 3D or flat illustration, cozy and cheerful mood, soft daylight.\n  * '전문적인 톤' (professional): clean minimal editorial look, cool neutral palette (navy, gray, white), sleek realistic 3D or photo style, crisp studio lighting.\n  * '기본' (default): bright modern illustration that balances both.\n- Output only the prompt, without quotes or explanation."
             }
           ]
         }
       },
-      "id": "b7b40da1-7e33-4aba-b77c-2f26cd8c85d0"
+      "id": "b7b40da1-7e33-4aba-b77c-2f26cd8c85d0",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "name": "Gemini (이미지 프롬프트)",
@@ -189,7 +201,7 @@
         220
       ],
       "parameters": {
-        "modelName": "models/gemini-2.5-flash",
+        "modelName": "models/gemini-3.5-flash-lite",
         "options": {
           "temperature": 0.6
         }
