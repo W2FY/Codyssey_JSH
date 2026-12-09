@@ -64,7 +64,10 @@
           ]
         }
       },
-      "id": "d3da1e42-01ad-4e8f-ad32-da9cb6e1ba1c"
+      "id": "d3da1e42-01ad-4e8f-ad32-da9cb6e1ba1c",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "name": "Gemini (인스타그램)",
@@ -102,7 +105,10 @@
           ]
         }
       },
-      "id": "e44aeaf6-9f99-44a8-a34a-0c60646fc389"
+      "id": "e44aeaf6-9f99-44a8-a34a-0c60646fc389",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "name": "Gemini (블로그)",
@@ -140,7 +146,10 @@
           ]
         }
       },
-      "id": "25c9bd9f-5288-4d3b-99aa-9c21a5ef131d"
+      "id": "25c9bd9f-5288-4d3b-99aa-9c21a5ef131d",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "name": "Gemini (X)",
@@ -178,7 +187,10 @@
           ]
         }
       },
-      "id": "b7b40da1-7e33-4aba-b77c-2f26cd8c85d0"
+      "id": "b7b40da1-7e33-4aba-b77c-2f26cd8c85d0",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "name": "Gemini (이미지 프롬프트)",
