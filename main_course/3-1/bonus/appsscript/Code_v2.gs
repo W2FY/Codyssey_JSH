@@ -1,6 +1,6 @@
-// 보너스 3 - 2판: 1판 + 마감일 가까운 순 정렬
+// 보너스 3 - 2판: 1판 + 마감일 가까운 순 정렬, 읽는 시트를 n8n 파일로 변경
 // 읽기 전용. 시트에 아무것도 쓰지 않는다.
-const SHEET_ID = '1_qTybGDhGXZWKkCVjOdGmPRg0ew6P3C95tGT4M3CyOQ'; // 채용공고 자동 정리_Make
+const SHEET_ID = '12CqxeBHtIDAyK2GgevYYRjSSdB5KFVOUVM-j6MNbokM'; // 채용공고 자동 정리_n8n
 const COLS = ['회사', '공고 제목', '근무지', '마감일', '관련도 점수', '공고 링크'];
 
 function doGet() {
